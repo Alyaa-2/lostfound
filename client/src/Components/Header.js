@@ -1,6 +1,6 @@
-import { Nav, NavItem, NavLink } from "reactstrap";
+import { Container, Nav, NavItem, NavLink } from "reactstrap";
 import { Link, NavLink as RouterNavLink, useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../Features/UserSlice";
 import Logo from "./Logo";
 
@@ -10,17 +10,26 @@ const links = [
   ["/lost", "Lost"],
   ["/found", "Found"],
   ["/my-items", "My Items"],
+  ["/profile", "Profile"], // <-- Added Profile link here
   ["/developers", "Developers"],
 ];
 
 const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const user = useSelector((state) => state.users.user);
 
+    if (!user || !user.email) {
+    return (
+      <Container className="mt-5 text-center">
+        <h3>Please log in to view your profile.</h3>
+      </Container>
+    );
+  }
   const handleLogout = async (e) => {
     e.preventDefault();
     await dispatch(logout());
-    navigate("/login"); //redirect to login page route.
+    navigate("/login"); // redirect to login page route.
   };
 
   return (

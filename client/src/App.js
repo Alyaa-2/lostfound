@@ -13,6 +13,8 @@ import ItemForm from "./Components/ItemForm";
 import MyItems from "./Components/MyItems";
 import Developers from "./Components/Developers";
 import { ToastProvider } from "./Components/Toast";
+import Profile from './Components/Profile';
+
 
 const App = () => {
   return (
@@ -34,6 +36,7 @@ const App = () => {
             <Route path="/edit/:id" element={<ItemForm />} />
             <Route path="/my-items" element={<MyItems />} />
             <Route path="/developers" element={<Developers />} />
+            <Route path="/profile" element={<Profile />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />
